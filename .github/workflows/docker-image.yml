@@ -33,3 +33,15 @@ jobs:
         file: ./Dockerfile
         push: true
         tags: "midwan/amiberry-fedora-x86_64:latest"
+
+  keepalive:
+    # GitHub disables scheduled workflows after 60 days without repository activity
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+    - name: Keep scheduled workflow enabled
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/docker-image.yml/enable"
