@@ -1,5 +1,7 @@
 # amiberry-docker-fedora-x86_64
 
+> **Retired.** Amiberry no longer builds with this image. Its CI builds the Fedora RPMs from [`packaging/rpm/amiberry.spec`](https://github.com/BlitterStudio/amiberry/blob/master/packaging/rpm/amiberry.spec) in the official `fedora` image, installing the build dependencies with `dnf builddep --spec`. The image is no longer rebuilt.
+
 A Dockerfile which creates an image with all requirements to build Amiberry for a Fedora `x86_64` platform.
 
 The image is based on Fedora 44 by default and includes all Amiberry dependencies, including SDL3 and SDL3_image. Override `fedora_release` at build time when moving release CI to a newer Fedora base.
